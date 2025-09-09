@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RTRWH & Artificial Recharge Assessment Tool</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🌧️ Rooftop Rainwater Harvesting & Artificial Recharge Assessment</h1>
+            <p>On-spot assessment tool for RTRWH and artificial recharge potential</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="form-section">
+            <h2>Site Assessment Input</h2>
+            <form id="assessmentForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="location">Location/City:</label>
+                        <input type="text" id="location" name="location" placeholder="Enter location" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="roofArea">Roof Area (sq m):</label>
+                        <input type="number" id="roofArea" name="roofArea" min="1" placeholder="Enter roof area" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="roofType">Roof Type:</label>
+                        <select id="roofType" name="roofType" required>
+                            <option value="">Select roof type</option>
+                            <option value="concrete">Concrete/RCC</option>
+                            <option value="tile">Tile</option>
+                            <option value="metal">Metal Sheet</option>
+                            <option value="asbestos">Asbestos</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="soilType">Soil Type:</label>
+                        <select id="soilType" name="soilType" required>
+                            <option value="">Select soil type</option>
+                            <option value="clay">Clay</option>
+                            <option value="loam">Loam</option>
+                            <option value="sand">Sandy</option>
+                            <option value="rock">Rocky</option>
+                            <option value="mixed">Mixed</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="waterTable">Estimated Water Table Depth (m):</label>
+                        <input type="number" id="waterTable" name="waterTable" min="0" step="0.1" placeholder="Enter depth in meters">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="annualRainfall">Annual Rainfall (mm):</label>
+                        <input type="number" id="annualRainfall" name="annualRainfall" min="0" placeholder="Enter annual rainfall">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="householdSize">Household Size:</label>
+                        <input type="number" id="householdSize" name="householdSize" min="1" placeholder="Number of people" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="currentWaterSource">Current Water Source:</label>
+                        <select id="currentWaterSource" name="currentWaterSource" required>
+                            <option value="">Select water source</option>
+                            <option value="municipal">Municipal Supply</option>
+                            <option value="borewell">Borewell</option>
+                            <option value="well">Open Well</option>
+                            <option value="tanker">Water Tanker</option>
+                            <option value="mixed">Mixed Sources</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button type="submit" class="assess-btn">🔍 Assess RTRWH Potential</button>
+            </form>
+        </div>
+
+        <div id="results" class="results-section" style="display: none;">
+            <h2>Assessment Results</h2>
+            
+            <div class="result-grid">
+                <div class="result-card feasibility">
+                    <h3>🎯 Feasibility Analysis</h3>
+                    <div id="feasibilityResult"></div>
+                </div>
+                
+                <div class="result-card structures">
+                    <h3>🏗️ Recommended Structures</h3>
+                    <div id="structuresResult"></div>
+                </div>
+                
+                <div class="result-card aquifer">
+                    <h3>💧 Aquifer Information</h3>
+                    <div id="aquiferResult"></div>
+                </div>
+                
+                <div class="result-card runoff">
+                    <h3>🌊 Runoff Calculation</h3>
+                    <div id="runoffResult"></div>
+                </div>
+                
+                <div class="result-card dimensions">
+                    <h3>📏 Structure Dimensions</h3>
+                    <div id="dimensionsResult"></div>
+                </div>
+                
+                <div class="result-card cost">
+                    <h3>💰 Cost Analysis</h3>
+                    <div id="costResult"></div>
+                </div>
+            </div>
+            
+            <div class="charts-section">
+                <div class="chart-container">
+                    <canvas id="rainfallChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <canvas id="costBenefitChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 RTRWH Assessment Tool - Sustainable Water Management</p>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script src="js/calculations.js"></script>
+    <script src="js/data.js"></script>
+</body>
+</html>

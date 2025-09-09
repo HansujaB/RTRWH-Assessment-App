@@ -1,0 +1,78 @@
+{
+  "test_scenarios": [
+    {
+      "name": "Urban House Mumbai",
+      "location": "Mumbai",
+      "roofArea": 150,
+      "roofType": "concrete",
+      "soilType": "clay",
+      "waterTable": 8,
+      "annualRainfall": 2200,
+      "householdSize": 4,
+      "currentWaterSource": "municipal",
+      "expected_results": {
+        "feasibility_score": ">80",
+        "priority": "storage",
+        "annual_runoff": ">290 m³"
+      }
+    },
+    {
+      "name": "Rural House Rajasthan",
+      "location": "Jaipur",
+      "roofArea": 80,
+      "roofType": "tile",
+      "soilType": "sand",
+      "waterTable": 15,
+      "annualRainfall": 650,
+      "householdSize": 6,
+      "currentWaterSource": "tanker",
+      "expected_results": {
+        "feasibility_score": "40-60",
+        "priority": "recharge",
+        "annual_runoff": "40-45 m³"
+      }
+    },
+    {
+      "name": "Commercial Building Bangalore",
+      "location": "Bangalore",
+      "roofArea": 500,
+      "roofType": "concrete",
+      "soilType": "mixed",
+      "waterTable": 12,
+      "annualRainfall": 970,
+      "householdSize": 20,
+      "currentWaterSource": "borewell",
+      "expected_results": {
+        "feasibility_score": ">80",
+        "priority": "mixed",
+        "annual_runoff": ">400 m³"
+      }
+    }
+  ],
+  "validation_checklist": [
+    "Feasibility scoring works correctly",
+    "Structure recommendations are appropriate",
+    "Aquifer information displays for each region",
+    "Runoff calculations are accurate",
+    "Dimensions are realistic and practical",
+    "Cost estimates are reasonable",
+    "Charts display correctly",
+    "Form validation prevents invalid inputs",
+    "Loading states work properly",
+    "Responsive design adapts to screen size"
+  ],
+  "common_issues": [
+    {
+      "issue": "Rainfall data not auto-populating",
+      "solution": "Check city name spelling, ensure it's in REGIONAL_RAINFALL database"
+    },
+    {
+      "issue": "Charts not displaying",
+      "solution": "Verify Chart.js CDN is accessible, check console for errors"
+    },
+    {
+      "issue": "Calculations seem incorrect",
+      "solution": "Verify input data, check console for calculation errors"
+    }
+  ]
+}
